@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply font-body bg-cream text-ink;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+::selection {
+  background: #ff6b1a;
+  color: #fff;
+}
+
+/* underline swoosh on the highlighted word */
+.hl-word {
+  position: relative;
+  display: inline-block;
+}
+.hl-word::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 14px;
+  background: rgba(255, 143, 177, 0.5);
+  z-index: -1;
+  border-radius: 4px;
+}
+
+/* admin form inputs */
+.input {
+  @apply w-full rounded-lg border-2 border-ink bg-cream px-3 py-2 text-sm outline-none focus:border-orange-brand;
+}
+
+/* mahsulot modal kirish animatsiyasi */
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* skeleton shimmer (yuklanish holati) */
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #EFE7DC;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
